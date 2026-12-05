@@ -1,0 +1,916 @@
+{
+  "metadata": {
+    "dataset": "AushadhiSetu PMBJP Bengaluru Seed",
+    "version": "2.1.0",
+    "default_origin": {
+      "name": "Rajarajeshwari Nagar, Bengaluru",
+      "lat": 12.9156,
+      "lng": 77.5186
+    }
+  },
+  "medicines": [
+    {
+      "drug_code": "PMBJP-0101",
+      "brand_name": "Telma 40",
+      "brand_aliases": [
+        "Telma-40",
+        "Telmikind 40",
+        "Telsartan 40",
+        "Telvas 40"
+      ],
+      "generic_salt": "Telmisartan",
+      "dosage_display": "40mg",
+      "dosage_tokens": [
+        "40mg"
+      ],
+      "category": "Chronic - Hypertension",
+      "pack_size": "15 Tablets",
+      "brand_mrp": 220,
+      "jan_aushadhi_mrp": 28
+    },
+    {
+      "drug_code": "PMBJP-0102",
+      "brand_name": "Glycomet GP1",
+      "brand_aliases": [
+        "Glycomet-GP1",
+        "Glycomet GP 1",
+        "Glimisave M1",
+        "Amaryl M1"
+      ],
+      "generic_salt": "Glimepiride + Metformin",
+      "dosage_display": "1mg + 500mg",
+      "dosage_tokens": [
+        "1mg",
+        "500mg"
+      ],
+      "category": "Chronic - Diabetes",
+      "pack_size": "15 Tablets",
+      "brand_mrp": 140,
+      "jan_aushadhi_mrp": 24
+    },
+    {
+      "drug_code": "PMBJP-0103",
+      "brand_name": "Glycomet GP2",
+      "brand_aliases": [
+        "Glycomet-GP2",
+        "Glycomet GP 2",
+        "Glimisave M2",
+        "Amaryl M2"
+      ],
+      "generic_salt": "Glimepiride + Metformin",
+      "dosage_display": "2mg + 500mg",
+      "dosage_tokens": [
+        "2mg",
+        "500mg"
+      ],
+      "category": "Chronic - Diabetes",
+      "pack_size": "15 Tablets",
+      "brand_mrp": 175,
+      "jan_aushadhi_mrp": 32
+    },
+    {
+      "drug_code": "PMBJP-0104",
+      "brand_name": "Pan-D",
+      "brand_aliases": [
+        "Pan D",
+        "Pantocid D",
+        "Pantop D",
+        "Pan-D Capsule"
+      ],
+      "generic_salt": "Pantoprazole + Domperidone",
+      "dosage_display": "40mg + 30mg",
+      "dosage_tokens": [
+        "40mg",
+        "30mg"
+      ],
+      "category": "Chronic - Gastro",
+      "pack_size": "15 Capsules",
+      "brand_mrp": 210,
+      "jan_aushadhi_mrp": 22
+    },
+    {
+      "drug_code": "PMBJP-0105",
+      "brand_name": "Augmentin 625",
+      "brand_aliases": [
+        "Augmentin Duo 625",
+        "Moxikind CV 625",
+        "Clavam 625"
+      ],
+      "generic_salt": "Amoxicillin + Clavulanic Acid",
+      "dosage_display": "500mg + 125mg",
+      "dosage_tokens": [
+        "500mg",
+        "125mg"
+      ],
+      "category": "Acute - Antibiotic",
+      "pack_size": "10 Tablets",
+      "brand_mrp": 204,
+      "jan_aushadhi_mrp": 58
+    },
+    {
+      "drug_code": "PMBJP-0106",
+      "brand_name": "Dolo 650",
+      "brand_aliases": [
+        "Dolo-650",
+        "Calpol 650",
+        "P-650",
+        "Crocin 650"
+      ],
+      "generic_salt": "Paracetamol",
+      "dosage_display": "650mg",
+      "dosage_tokens": [
+        "650mg"
+      ],
+      "category": "Acute - Fever & Pain",
+      "pack_size": "15 Tablets",
+      "brand_mrp": 34,
+      "jan_aushadhi_mrp": 9
+    },
+    {
+      "drug_code": "PMBJP-0107",
+      "brand_name": "Atorva 10",
+      "brand_aliases": [
+        "Atorva-10",
+        "Atorlip 10",
+        "Tonact 10",
+        "Storvas 10"
+      ],
+      "generic_salt": "Atorvastatin",
+      "dosage_display": "10mg",
+      "dosage_tokens": [
+        "10mg"
+      ],
+      "category": "Chronic - Cholesterol",
+      "pack_size": "15 Tablets",
+      "brand_mrp": 115,
+      "jan_aushadhi_mrp": 14
+    },
+    {
+      "drug_code": "PMBJP-0108",
+      "brand_name": "Ecosprin 75",
+      "brand_aliases": [
+        "Ecosprin-75",
+        "Loprin 75",
+        "Delisprin 75"
+      ],
+      "generic_salt": "Aspirin",
+      "dosage_display": "75mg",
+      "dosage_tokens": [
+        "75mg"
+      ],
+      "category": "Chronic - Cardiac",
+      "pack_size": "14 Tablets",
+      "brand_mrp": 15,
+      "jan_aushadhi_mrp": 4
+    },
+    {
+      "drug_code": "PMBJP-0109",
+      "brand_name": "Shelcal 500",
+      "brand_aliases": [
+        "Shelcal-500",
+        "Cipcal 500",
+        "Gemcal 500"
+      ],
+      "generic_salt": "Elemental Calcium + Vitamin D3",
+      "dosage_display": "500mg",
+      "dosage_tokens": [
+        "500mg"
+      ],
+      "category": "Supplement - Bone Health",
+      "pack_size": "15 Tablets",
+      "brand_mrp": 144,
+      "jan_aushadhi_mrp": 23
+    },
+    {
+      "drug_code": "PMBJP-0110",
+      "brand_name": "Thyronorm 50mcg",
+      "brand_aliases": [
+        "Thyronorm 50",
+        "Eltroxin 50mcg",
+        "Thyrox 50mcg"
+      ],
+      "generic_salt": "Levothyroxine Sodium",
+      "dosage_display": "50mcg",
+      "dosage_tokens": [
+        "50mcg"
+      ],
+      "category": "Chronic - Thyroid",
+      "pack_size": "100 Tablets",
+      "brand_mrp": 152,
+      "jan_aushadhi_mrp": 21
+    },
+    {
+      "drug_code": "PMBJP-0111",
+      "brand_name": "Montair LC",
+      "brand_aliases": [
+        "Montair-LC",
+        "Montek LC",
+        "Telekast L"
+      ],
+      "generic_salt": "Montelukast + Levocetirizine",
+      "dosage_display": "10mg + 5mg",
+      "dosage_tokens": [
+        "10mg",
+        "5mg"
+      ],
+      "category": "Chronic - Respiratory",
+      "pack_size": "15 Tablets",
+      "brand_mrp": 245,
+      "jan_aushadhi_mrp": 26
+    },
+    {
+      "drug_code": "PMBJP-0112",
+      "brand_name": "Azithral 500",
+      "brand_aliases": [
+        "Azithral-500",
+        "Azee 500",
+        "Zady 500"
+      ],
+      "generic_salt": "Azithromycin",
+      "dosage_display": "500mg",
+      "dosage_tokens": [
+        "500mg"
+      ],
+      "category": "Acute - Antibiotic",
+      "pack_size": "5 Tablets",
+      "brand_mrp": 132,
+      "jan_aushadhi_mrp": 38
+    },
+    {
+      "drug_code": "PMBJP-0113",
+      "brand_name": "Metolar XR 50",
+      "brand_aliases": [
+        "Metolar-XR 50",
+        "Betaloc 50",
+        "Seloken XL 50"
+      ],
+      "generic_salt": "Metoprolol Succinate",
+      "dosage_display": "50mg",
+      "dosage_tokens": [
+        "50mg"
+      ],
+      "category": "Chronic - Cardiac",
+      "pack_size": "15 Tablets",
+      "brand_mrp": 142,
+      "jan_aushadhi_mrp": 19
+    },
+    {
+      "drug_code": "PMBJP-0114",
+      "brand_name": "Amlokind 5",
+      "brand_aliases": [
+        "Amlokind-5",
+        "Amlong 5",
+        "Stamlo 5"
+      ],
+      "generic_salt": "Amlodipine",
+      "dosage_display": "5mg",
+      "dosage_tokens": [
+        "5mg"
+      ],
+      "category": "Chronic - Hypertension",
+      "pack_size": "15 Tablets",
+      "brand_mrp": 38,
+      "jan_aushadhi_mrp": 7
+    },
+    {
+      "drug_code": "PMBJP-0115",
+      "brand_name": "Galvus Met 50/500",
+      "brand_aliases": [
+        "Galvus Met 50mg/500mg",
+        "Jalra M 50/500",
+        "Zomelis Met 50/500"
+      ],
+      "generic_salt": "Vildagliptin + Metformin",
+      "dosage_display": "50mg + 500mg",
+      "dosage_tokens": [
+        "50mg",
+        "500mg"
+      ],
+      "category": "Chronic - Diabetes",
+      "pack_size": "15 Tablets",
+      "brand_mrp": 310,
+      "jan_aushadhi_mrp": 48
+    },
+    {
+      "drug_code": "PMBJP-0116",
+      "brand_name": "Clopitab 75",
+      "brand_aliases": [
+        "Clopitab-75",
+        "Clavix 75",
+        "Plavix 75",
+        "Deplatt 75"
+      ],
+      "generic_salt": "Clopidogrel",
+      "dosage_display": "75mg",
+      "dosage_tokens": [
+        "75mg"
+      ],
+      "category": "Chronic - Cardiac",
+      "pack_size": "15 Tablets",
+      "brand_mrp": 132,
+      "jan_aushadhi_mrp": 18
+    }
+  ],
+  "kendras": [
+    {
+      "kendra_id": "KND-BLR-01",
+      "name": "Rajarajeshwari Nagar Kendra",
+      "address": "Ideal Homes Township, RR Nagar, Bengaluru 560098",
+      "lat": 12.9156,
+      "lng": 77.5186,
+      "phone": "+91-80-28601101",
+      "hours": "08:30 AM - 09:30 PM",
+      "inventory": {
+        "PMBJP-0101": {
+          "stock": 32,
+          "daily_velocity": 8
+        },
+        "PMBJP-0102": {
+          "stock": 12,
+          "daily_velocity": 7
+        },
+        "PMBJP-0103": {
+          "stock": 38,
+          "daily_velocity": 4
+        },
+        "PMBJP-0104": {
+          "stock": 30,
+          "daily_velocity": 10
+        },
+        "PMBJP-0105": {
+          "stock": 34,
+          "daily_velocity": 5
+        },
+        "PMBJP-0106": {
+          "stock": 88,
+          "daily_velocity": 11
+        },
+        "PMBJP-0107": {
+          "stock": 44,
+          "daily_velocity": 6
+        },
+        "PMBJP-0108": {
+          "stock": 62,
+          "daily_velocity": 6
+        },
+        "PMBJP-0109": {
+          "stock": 40,
+          "daily_velocity": 5
+        },
+        "PMBJP-0110": {
+          "stock": 36,
+          "daily_velocity": 4
+        },
+        "PMBJP-0111": {
+          "stock": 28,
+          "daily_velocity": 4
+        },
+        "PMBJP-0112": {
+          "stock": 26,
+          "daily_velocity": 4
+        },
+        "PMBJP-0113": {
+          "stock": 30,
+          "daily_velocity": 4
+        },
+        "PMBJP-0114": {
+          "stock": 54,
+          "daily_velocity": 5
+        },
+        "PMBJP-0115": {
+          "stock": 22,
+          "daily_velocity": 4
+        },
+        "PMBJP-0116": {
+          "stock": 42,
+          "daily_velocity": 4
+        }
+      }
+    },
+    {
+      "kendra_id": "KND-BLR-02",
+      "name": "Kengeri Satellite Town Kendra",
+      "address": "80 Feet Road, Kengeri Satellite Town, Bengaluru 560060",
+      "lat": 12.9038,
+      "lng": 77.4841,
+      "phone": "+91-80-28482202",
+      "hours": "08:00 AM - 09:00 PM",
+      "inventory": {
+        "PMBJP-0101": {
+          "stock": 75,
+          "daily_velocity": 6
+        },
+        "PMBJP-0102": {
+          "stock": 95,
+          "daily_velocity": 5
+        },
+        "PMBJP-0103": {
+          "stock": 58,
+          "daily_velocity": 4
+        },
+        "PMBJP-0104": {
+          "stock": 85,
+          "daily_velocity": 7
+        },
+        "PMBJP-0105": {
+          "stock": 46,
+          "daily_velocity": 4
+        },
+        "PMBJP-0106": {
+          "stock": 130,
+          "daily_velocity": 10
+        },
+        "PMBJP-0107": {
+          "stock": 82,
+          "daily_velocity": 5
+        },
+        "PMBJP-0108": {
+          "stock": 88,
+          "daily_velocity": 5
+        },
+        "PMBJP-0109": {
+          "stock": 64,
+          "daily_velocity": 4
+        },
+        "PMBJP-0110": {
+          "stock": 52,
+          "daily_velocity": 3
+        },
+        "PMBJP-0111": {
+          "stock": 60,
+          "daily_velocity": 4
+        },
+        "PMBJP-0112": {
+          "stock": 48,
+          "daily_velocity": 4
+        },
+        "PMBJP-0113": {
+          "stock": 56,
+          "daily_velocity": 4
+        },
+        "PMBJP-0114": {
+          "stock": 76,
+          "daily_velocity": 5
+        },
+        "PMBJP-0115": {
+          "stock": 42,
+          "daily_velocity": 3
+        },
+        "PMBJP-0116": {
+          "stock": 58,
+          "daily_velocity": 4
+        }
+      }
+    },
+    {
+      "kendra_id": "KND-BLR-03",
+      "name": "Vijayanagar Kendra",
+      "address": "Near Vijayanagar Metro Station, Chord Road, Bengaluru 560040",
+      "lat": 12.9719,
+      "lng": 77.5302,
+      "phone": "+91-80-23383303",
+      "hours": "08:30 AM - 09:30 PM",
+      "inventory": {
+        "PMBJP-0101": {
+          "stock": 110,
+          "daily_velocity": 7
+        },
+        "PMBJP-0102": {
+          "stock": 125,
+          "daily_velocity": 6
+        },
+        "PMBJP-0103": {
+          "stock": 54,
+          "daily_velocity": 4
+        },
+        "PMBJP-0104": {
+          "stock": 120,
+          "daily_velocity": 6
+        },
+        "PMBJP-0105": {
+          "stock": 58,
+          "daily_velocity": 4
+        },
+        "PMBJP-0106": {
+          "stock": 145,
+          "daily_velocity": 11
+        },
+        "PMBJP-0107": {
+          "stock": 92,
+          "daily_velocity": 5
+        },
+        "PMBJP-0108": {
+          "stock": 94,
+          "daily_velocity": 5
+        },
+        "PMBJP-0109": {
+          "stock": 72,
+          "daily_velocity": 5
+        },
+        "PMBJP-0110": {
+          "stock": 62,
+          "daily_velocity": 4
+        },
+        "PMBJP-0111": {
+          "stock": 54,
+          "daily_velocity": 4
+        },
+        "PMBJP-0112": {
+          "stock": 52,
+          "daily_velocity": 4
+        },
+        "PMBJP-0113": {
+          "stock": 58,
+          "daily_velocity": 4
+        },
+        "PMBJP-0114": {
+          "stock": 72,
+          "daily_velocity": 5
+        },
+        "PMBJP-0115": {
+          "stock": 46,
+          "daily_velocity": 3
+        },
+        "PMBJP-0116": {
+          "stock": 56,
+          "daily_velocity": 4
+        }
+      }
+    },
+    {
+      "kendra_id": "KND-BLR-04",
+      "name": "Jayanagar 4th Block Kendra",
+      "address": "11th Main Road, Jayanagar 4th Block, Bengaluru 560011",
+      "lat": 12.925,
+      "lng": 77.5838,
+      "phone": "+91-80-26634404",
+      "hours": "08:00 AM - 09:30 PM",
+      "inventory": {
+        "PMBJP-0101": {
+          "stock": 112,
+          "daily_velocity": 8
+        },
+        "PMBJP-0102": {
+          "stock": 106,
+          "daily_velocity": 7
+        },
+        "PMBJP-0103": {
+          "stock": 64,
+          "daily_velocity": 4
+        },
+        "PMBJP-0104": {
+          "stock": 110,
+          "daily_velocity": 7
+        },
+        "PMBJP-0105": {
+          "stock": 66,
+          "daily_velocity": 5
+        },
+        "PMBJP-0106": {
+          "stock": 130,
+          "daily_velocity": 12
+        },
+        "PMBJP-0107": {
+          "stock": 96,
+          "daily_velocity": 6
+        },
+        "PMBJP-0108": {
+          "stock": 102,
+          "daily_velocity": 6
+        },
+        "PMBJP-0109": {
+          "stock": 78,
+          "daily_velocity": 5
+        },
+        "PMBJP-0110": {
+          "stock": 70,
+          "daily_velocity": 5
+        },
+        "PMBJP-0111": {
+          "stock": 62,
+          "daily_velocity": 5
+        },
+        "PMBJP-0112": {
+          "stock": 64,
+          "daily_velocity": 4
+        },
+        "PMBJP-0113": {
+          "stock": 66,
+          "daily_velocity": 4
+        },
+        "PMBJP-0114": {
+          "stock": 88,
+          "daily_velocity": 6
+        },
+        "PMBJP-0115": {
+          "stock": 54,
+          "daily_velocity": 4
+        },
+        "PMBJP-0116": {
+          "stock": 74,
+          "daily_velocity": 5
+        }
+      }
+    },
+    {
+      "kendra_id": "KND-BLR-05",
+      "name": "Banashankari Kendra",
+      "address": "Outer Ring Road, Banashankari 3rd Stage, Bengaluru 560085",
+      "lat": 12.9255,
+      "lng": 77.5468,
+      "phone": "+91-80-26725505",
+      "hours": "08:30 AM - 09:00 PM",
+      "inventory": {
+        "PMBJP-0101": {
+          "stock": 52,
+          "daily_velocity": 6
+        },
+        "PMBJP-0102": {
+          "stock": 64,
+          "daily_velocity": 6
+        },
+        "PMBJP-0103": {
+          "stock": 44,
+          "daily_velocity": 4
+        },
+        "PMBJP-0104": {
+          "stock": 86,
+          "daily_velocity": 6
+        },
+        "PMBJP-0105": {
+          "stock": 40,
+          "daily_velocity": 4
+        },
+        "PMBJP-0106": {
+          "stock": 110,
+          "daily_velocity": 9
+        },
+        "PMBJP-0107": {
+          "stock": 24,
+          "daily_velocity": 5
+        },
+        "PMBJP-0108": {
+          "stock": 68,
+          "daily_velocity": 5
+        },
+        "PMBJP-0109": {
+          "stock": 54,
+          "daily_velocity": 5
+        },
+        "PMBJP-0110": {
+          "stock": 46,
+          "daily_velocity": 4
+        },
+        "PMBJP-0111": {
+          "stock": 38,
+          "daily_velocity": 4
+        },
+        "PMBJP-0112": {
+          "stock": 42,
+          "daily_velocity": 4
+        },
+        "PMBJP-0113": {
+          "stock": 42,
+          "daily_velocity": 4
+        },
+        "PMBJP-0114": {
+          "stock": 60,
+          "daily_velocity": 5
+        },
+        "PMBJP-0115": {
+          "stock": 32,
+          "daily_velocity": 3
+        },
+        "PMBJP-0116": {
+          "stock": 44,
+          "daily_velocity": 4
+        }
+      }
+    },
+    {
+      "kendra_id": "KND-BLR-06",
+      "name": "Malleshwaram Kendra",
+      "address": "Sampige Road, 8th Cross, Malleshwaram, Bengaluru 560003",
+      "lat": 13.0031,
+      "lng": 77.5643,
+      "phone": "+91-80-23347707",
+      "hours": "08:00 AM - 09:00 PM",
+      "inventory": {
+        "PMBJP-0101": {
+          "stock": 84,
+          "daily_velocity": 6
+        },
+        "PMBJP-0102": {
+          "stock": 74,
+          "daily_velocity": 6
+        },
+        "PMBJP-0103": {
+          "stock": 48,
+          "daily_velocity": 4
+        },
+        "PMBJP-0104": {
+          "stock": 88,
+          "daily_velocity": 6
+        },
+        "PMBJP-0105": {
+          "stock": 48,
+          "daily_velocity": 4
+        },
+        "PMBJP-0106": {
+          "stock": 120,
+          "daily_velocity": 10
+        },
+        "PMBJP-0107": {
+          "stock": 70,
+          "daily_velocity": 5
+        },
+        "PMBJP-0108": {
+          "stock": 78,
+          "daily_velocity": 5
+        },
+        "PMBJP-0109": {
+          "stock": 62,
+          "daily_velocity": 4
+        },
+        "PMBJP-0110": {
+          "stock": 56,
+          "daily_velocity": 4
+        },
+        "PMBJP-0111": {
+          "stock": 50,
+          "daily_velocity": 4
+        },
+        "PMBJP-0112": {
+          "stock": 46,
+          "daily_velocity": 4
+        },
+        "PMBJP-0113": {
+          "stock": 52,
+          "daily_velocity": 4
+        },
+        "PMBJP-0114": {
+          "stock": 64,
+          "daily_velocity": 5
+        },
+        "PMBJP-0115": {
+          "stock": 40,
+          "daily_velocity": 3
+        },
+        "PMBJP-0116": {
+          "stock": 50,
+          "daily_velocity": 4
+        }
+      }
+    },
+    {
+      "kendra_id": "KND-BLR-07",
+      "name": "Indiranagar Kendra",
+      "address": "100 Feet Road, HAL 2nd Stage, Indiranagar, Bengaluru 560038",
+      "lat": 12.9784,
+      "lng": 77.6408,
+      "phone": "+91-80-25289909",
+      "hours": "09:00 AM - 10:00 PM",
+      "inventory": {
+        "PMBJP-0101": {
+          "stock": 92,
+          "daily_velocity": 7
+        },
+        "PMBJP-0102": {
+          "stock": 84,
+          "daily_velocity": 6
+        },
+        "PMBJP-0103": {
+          "stock": 52,
+          "daily_velocity": 4
+        },
+        "PMBJP-0104": {
+          "stock": 96,
+          "daily_velocity": 7
+        },
+        "PMBJP-0105": {
+          "stock": 55,
+          "daily_velocity": 4
+        },
+        "PMBJP-0106": {
+          "stock": 135,
+          "daily_velocity": 10
+        },
+        "PMBJP-0107": {
+          "stock": 78,
+          "daily_velocity": 5
+        },
+        "PMBJP-0108": {
+          "stock": 82,
+          "daily_velocity": 5
+        },
+        "PMBJP-0109": {
+          "stock": 70,
+          "daily_velocity": 5
+        },
+        "PMBJP-0110": {
+          "stock": 64,
+          "daily_velocity": 4
+        },
+        "PMBJP-0111": {
+          "stock": 60,
+          "daily_velocity": 4
+        },
+        "PMBJP-0112": {
+          "stock": 54,
+          "daily_velocity": 4
+        },
+        "PMBJP-0113": {
+          "stock": 58,
+          "daily_velocity": 4
+        },
+        "PMBJP-0114": {
+          "stock": 74,
+          "daily_velocity": 5
+        },
+        "PMBJP-0115": {
+          "stock": 46,
+          "daily_velocity": 3
+        },
+        "PMBJP-0116": {
+          "stock": 56,
+          "daily_velocity": 4
+        }
+      }
+    },
+    {
+      "kendra_id": "KND-BLR-08",
+      "name": "Electronic City Kendra",
+      "address": "Hosur Main Road, Phase 1, Electronic City, Bengaluru 560100",
+      "lat": 12.8452,
+      "lng": 77.6602,
+      "phone": "+91-80-28521808",
+      "hours": "08:30 AM - 09:30 PM",
+      "inventory": {
+        "PMBJP-0101": {
+          "stock": 66,
+          "daily_velocity": 6
+        },
+        "PMBJP-0102": {
+          "stock": 58,
+          "daily_velocity": 5
+        },
+        "PMBJP-0103": {
+          "stock": 36,
+          "daily_velocity": 3
+        },
+        "PMBJP-0104": {
+          "stock": 64,
+          "daily_velocity": 5
+        },
+        "PMBJP-0105": {
+          "stock": 18,
+          "daily_velocity": 4
+        },
+        "PMBJP-0106": {
+          "stock": 51,
+          "daily_velocity": 8
+        },
+        "PMBJP-0107": {
+          "stock": 54,
+          "daily_velocity": 5
+        },
+        "PMBJP-0108": {
+          "stock": 62,
+          "daily_velocity": 5
+        },
+        "PMBJP-0109": {
+          "stock": 48,
+          "daily_velocity": 4
+        },
+        "PMBJP-0110": {
+          "stock": 44,
+          "daily_velocity": 4
+        },
+        "PMBJP-0111": {
+          "stock": 40,
+          "daily_velocity": 4
+        },
+        "PMBJP-0112": {
+          "stock": 38,
+          "daily_velocity": 4
+        },
+        "PMBJP-0113": {
+          "stock": 42,
+          "daily_velocity": 4
+        },
+        "PMBJP-0114": {
+          "stock": 50,
+          "daily_velocity": 4
+        },
+        "PMBJP-0115": {
+          "stock": 30,
+          "daily_velocity": 3
+        },
+        "PMBJP-0116": {
+          "stock": 42,
+          "daily_velocity": 4
+        }
+      }
+    }
+  ]
+}

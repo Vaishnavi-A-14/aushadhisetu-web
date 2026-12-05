@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AushadhiSetu — Team QuantumCrew | HackBites 4.0</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#071120',
+              900: '#0B192C',
+              800: '#132640',
+              700: '#1C3557',
+            },
+            tealbrand: '#00B4D8',
+            emeraldbrand: '#10B981',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0B192C;
+      color: #F1F5F9;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .glass-card {
+      background: rgba(19, 38, 64, 0.90);
+      border: 1px solid rgba(0, 180, 216, 0.22);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #00B4D8 0%, #10B981 100%);
+      color: #071120;
+      font-weight: 800;
+    }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: #1C3557; border-radius: 9999px; }
+    input[type="range"] { accent-color: #00B4D8; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-navy-950/95 backdrop-blur border-b border-tealbrand/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-tealbrand to-emeraldbrand flex items-center justify-center text-navy-950 font-black text-lg shadow-lg">
+          AS
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-xl font-extrabold tracking-tight text-white">AushadhiSetu</h1>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-tealbrand/20 text-tealbrand border border-tealbrand/30">
+              Team QuantumCrew • HackBites 4.0
+            </span>
+          </div>
+          <p class="text-xs text-slate-300" data-i18n="appSubtitle">
+            Connectivity + Health: Two-Sided Citizen &amp; Public Pharmacy Bridge
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Zero-Retention Status Pill -->
+        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emeraldbrand/15 border border-emeraldbrand/40 text-emeraldbrand text-xs font-bold">
+          <span class="w-2 h-2 rounded-full bg-emeraldbrand animate-pulse"></span>
+          <span data-i18n="headerPrivacyBadge">Zero-Retention: Image Purged from RAM</span>
+        </div>
+
+        <!-- Round 1 Feedback Implemented Modal Trigger -->
+        <button onclick="openChangelogModal()" class="px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 border border-emeraldbrand/40 text-xs font-bold text-emeraldbrand transition flex items-center gap-1.5">
+          <span>✅</span>
+          <span data-i18n="feedbackBtn">Round 1 Feedback Implemented</span>
+        </button>
+
+        <!-- Bilingual Toggle -->
+        <button onclick="toggleLanguage()" class="px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 border border-tealbrand/40 text-xs font-bold text-tealbrand transition flex items-center gap-1.5">
+          <span>🌐</span>
+          <span id="lang-label">ಕನ್ನಡ</span>
+        </button>
+
+        <!-- Reset Demo -->
+        <button onclick="resetDemo()" class="px-2.5 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 border border-slate-600 text-xs text-slate-300 transition">
+          ↻ <span data-i18n="resetBtn">Reset</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 3 Main Views Navigation -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-3 flex flex-wrap gap-2">
+      <button id="tab-btn-citizen" onclick="switchTab('citizen')" class="tab-active px-4 py-2 rounded-lg text-sm transition flex items-center gap-2">
+        <span>💊</span>
+        <span data-i18n="tabCitizen">Citizen Portal (Rx Decoder &amp; Smart Rerouting)</span>
+      </button>
+      <button id="tab-btn-nodal" onclick="switchTab('nodal')" class="bg-navy-800 text-slate-200 hover:bg-navy-700 px-4 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 border border-slate-700">
+        <span>🚨</span>
+        <span data-i18n="tabNodal">District Nodal Officer (Predictive Supply &amp; Transfer)</span>
+        <span id="nodal-alert-pill" class="px-1.5 py-0.5 text-[11px] rounded-full bg-red-500/20 text-red-300 border border-red-500/40 font-bold">0</span>
+      </button>
+      <button id="tab-btn-impact" onclick="switchTab('impact')" class="bg-navy-800 text-slate-200 hover:bg-navy-700 px-4 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 border border-slate-700">
+        <span>📈</span>
+        <span data-i18n="tabImpact">Impact &amp; Scalability Simulator (Stage A &amp; B)</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toast-box" class="hidden fixed bottom-5 right-5 z-50 max-w-md px-4 py-3 rounded-xl text-sm shadow-2xl"></div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- ==================== TAB 1: CITIZEN PORTAL ==================== -->
+    <section id="tab-citizen" class="space-y-6">
+
+      <!-- Live Privacy Audit Banner -->
+      <div class="rounded-2xl p-4 bg-emeraldbrand/10 border border-emeraldbrand/40 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-emeraldbrand/20 border border-emeraldbrand/40 flex items-center justify-center text-emeraldbrand text-lg">
+            🛡️
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-sm font-extrabold text-emeraldbrand" data-i18n="privacyAuditTitle">
+                Zero-Retention: Image Purged from RAM
+              </span>
+              <span id="ram-purged-flag" class="text-[11px] font-mono px-2 py-0.5 rounded bg-navy-950 text-emerald-300 border border-emeraldbrand/40">
+                RAM_PURGED: True
+              </span>
+              <span id="purge-receipt-pill" class="text-[11px] font-mono px-2 py-0.5 rounded bg-navy-950 text-tealbrand border border-tealbrand/30">
+                RAM-PURGE-READY
+              </span>
+            </div>
+            <div class="text-xs text-slate-300 mt-0.5">
+              <span data-i18n="verifiedAtLabel">Verified Timestamp:</span>
+              <span id="purge-timestamp" class="font-mono text-slate-200">—</span> •
+              <span data-i18n="piiRedactedLabel">PII Redacted:</span>
+              <span id="stat-pii-count" class="font-bold text-emeraldbrand">0</span> •
+              <span>Disk Writes: <strong class="text-tealbrand">0</strong></span>
+            </div>
+          </div>
+        </div>
+        <div id="stat-ocr-engine" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-navy-950 text-slate-300 border border-slate-700">
+          in-memory-ram
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Column: Upload, 3 Sample Presets, Redacted Preview & Single Search -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="glass-card rounded-2xl p-5 space-y-4">
+            <h2 class="text-lg font-bold text-white flex items-center gap-2">
+              <span>🩺</span>
+              <span data-i18n="scannerTitle">Multi-Drug Prescription Decoder</span>
+            </h2>
+
+            <!-- 3 One-Click Sample Prescription Presets -->
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-tealbrand" data-i18n="presetsTitle">
+                One-Click Realistic Sample Prescriptions
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <button onclick="loadPreset('chronic')" class="px-2.5 py-2 rounded-lg bg-navy-900 hover:bg-navy-700 border border-tealbrand/35 text-xs font-semibold text-slate-100 transition text-left" data-i18n="presetChronic">
+                  ❤️ Chronic Cardiac + Diabetic Rx
+                </button>
+                <button onclick="loadPreset('acute')" class="px-2.5 py-2 rounded-lg bg-navy-900 hover:bg-navy-700 border border-tealbrand/35 text-xs font-semibold text-slate-100 transition text-left" data-i18n="presetAcute">
+                  🦠 Acute Infection Rx
+                </button>
+                <button onclick="loadPreset('reroute')" class="px-2.5 py-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-xs font-bold text-amber-200 transition text-left" data-i18n="presetReroute">
+                  ⚠️ Out-of-Stock Reroute Test
+                </button>
+              </div>
+            </div>
+
+            <!-- Drag-and-Drop File Upload -->
+            <label
+              id="drop-zone"
+              ondragover="event.preventDefault(); this.classList.add('border-emeraldbrand','bg-navy-800')"
+              ondragleave="this.classList.remove('border-emeraldbrand','bg-navy-800')"
+              ondrop="handleFileDrop(event)"
+              class="block border-2 border-dashed border-tealbrand/40 hover:border-tealbrand rounded-xl p-4 text-center cursor-pointer bg-navy-950/60 transition"
+            >
+              <input id="rx-file-input" type="file" accept="image/*,.pdf,.txt" class="hidden" onchange="handleFileSelected(event)" />
+              <div class="text-sm font-semibold text-tealbrand" data-i18n="uploadPrompt">
+                📄 Drag &amp; Drop Prescription Image / PDF (Processed strictly in RAM)
+              </div>
+              <div id="selected-file-name" class="text-xs text-slate-400 mt-1" data-i18n="uploadHint">
+                io.BytesIO in-memory processing — never saved to disk or DB
+              </div>
+            </label>
+
+            <!-- Raw Rx Textarea -->
+            <div>
+              <label class="text-xs font-semibold text-slate-300 uppercase tracking-wider block mb-1" data-i18n="pasteRxLabel">
+                Prescription Text Input
+              </label>
+              <textarea id="rx-text-input" rows="6" class="w-full rounded-xl bg-navy-950 border border-slate-700 focus:border-tealbrand focus:outline-none p-3 text-xs text-slate-200 font-mono scrollbar-thin"></textarea>
+            </div>
+
+            <button onclick="scanPrescription()" class="w-full py-3 rounded-xl bg-gradient-to-r from-tealbrand to-emeraldbrand text-navy-950 font-extrabold text-sm hover:opacity-95 transition shadow-lg" data-i18n="scanBtn">
+              🔍 Scrub PII, Lock Dosage &amp; Decode Generic Salts
+            </button>
+
+            <!-- Dosage-Locked Single Drug Search -->
+            <div class="pt-3 border-t border-slate-700/70 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-300 uppercase tracking-wider" data-i18n="singleSearchTitle">
+                  Dosage-Locked Single Search
+                </span>
+                <span class="text-[11px] font-bold text-emeraldbrand" data-i18n="dosageGuardrail">
+                  🔒 1mg ≠ 2mg Safety Lock
+                </span>
+              </div>
+              <div class="flex gap-2">
+                <input id="quick-search-input" type="text" placeholder="e.g., Glimepiride 1mg + Metformin 500mg or Telma 20mg" class="flex-1 rounded-lg bg-navy-950 border border-slate-700 px-3 py-2 text-xs text-white focus:outline-none focus:border-tealbrand" />
+                <button onclick="runSingleSearch()" class="px-3.5 py-2 rounded-lg bg-tealbrand text-navy-950 font-bold text-xs" data-i18n="searchBtn">
+                  Search
+                </button>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="quickSearchPreset('Glimepiride 1mg + Metformin 500mg')" class="text-[11px] px-2 py-1 rounded bg-navy-900 border border-emeraldbrand/50 text-emeraldbrand">Test 1mg Lock</button>
+                <button onclick="quickSearchPreset('Glimepiride 2mg + Metformin 500mg')" class="text-[11px] px-2 py-1 rounded bg-navy-900 border border-tealbrand/50 text-tealbrand">Test 2mg Lock</button>
+                <button onclick="quickSearchPreset('Telma 20mg')" class="text-[11px] px-2 py-1 rounded bg-navy-900 border border-red-500/50 text-red-300">Test 20mg Reject</button>
+                <button onclick="quickSearchPreset('Dolo 650')" class="text-[11px] px-2 py-1 rounded bg-navy-900 border border-slate-700 text-slate-300">Dolo 650</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Redacted Raw Text Preview -->
+          <div class="glass-card rounded-2xl p-5 space-y-2.5">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>🔒</span>
+              <span data-i18n="redactedPreviewTitle">Redacted Prescription Text (Post-Regex Scrub)</span>
+            </h3>
+            <pre id="scrubbed-preview" class="rounded-xl bg-navy-950 border border-slate-800 p-3 text-xs text-emerald-300 font-mono whitespace-pre-wrap max-h-48 overflow-y-auto scrollbar-thin">Waiting for scan...</pre>
+          </div>
+        </div>
+
+        <!-- Right Column: Savings Card + Chart, Matched Medicines, Auto-Reroute & Kendras -->
+        <div class="lg:col-span-7 space-y-5">
+
+          <!-- Consolidated Savings Card -->
+          <div class="rounded-2xl p-5 bg-gradient-to-br from-navy-800 via-navy-800 to-emerald-950/60 border border-emeraldbrand/40 shadow-xl space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-lg font-extrabold text-white" data-i18n="savingsCardTitle">
+                  Consolidated Monthly &amp; Annual Household Savings
+                </h2>
+                <p class="text-xs text-slate-300" data-i18n="savingsCardSub">
+                  Branded Retail MRP vs. PMBJP Jan Aushadhi Generic Equivalents
+                </p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emeraldbrand/20 text-emeraldbrand border border-emeraldbrand/50 text-xs font-bold" data-i18n="dosageVerifiedPill">
+                ✔ Dosage-Locked Safety Verified
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="bg-navy-950/80 rounded-xl p-3 border border-slate-700/80">
+                <div class="text-[11px] text-slate-400" data-i18n="brandMonthly">Branded MRP / mo</div>
+                <div id="sum-brand" class="text-xl font-bold text-red-300 line-through">₹0</div>
+              </div>
+              <div class="bg-navy-950/80 rounded-xl p-3 border border-tealbrand/40">
+                <div class="text-[11px] text-slate-400" data-i18n="jaMonthly">Jan Aushadhi / mo</div>
+                <div id="sum-ja" class="text-xl font-extrabold text-tealbrand">₹0</div>
+              </div>
+              <div class="bg-navy-950/80 rounded-xl p-3 border border-emeraldbrand/40">
+                <div class="text-[11px] text-slate-400" data-i18n="monthlySaved">Monthly Savings</div>
+                <div id="sum-monthly" class="text-xl font-extrabold text-emeraldbrand">₹0</div>
+              </div>
+              <div class="bg-emeraldbrand/15 rounded-xl p-3 border border-emeraldbrand">
+                <div class="text-[11px] text-emerald-200 font-semibold" data-i18n="annualSaved">Annual Household Savings</div>
+                <div id="sum-annual" class="text-2xl font-black text-emeraldbrand">₹0/yr</div>
+              </div>
+            </div>
+
+            <!-- Chart.js Cost Comparison -->
+            <div class="bg-navy-950/70 rounded-xl p-3 border border-slate-800">
+              <canvas id="savingsChart" height="105"></canvas>
+            </div>
+          </div>
+
+          <!-- Matched Medicines -->
+          <div class="glass-card rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-white" data-i18n="decodedTitle">
+                Decoded Generic Salts &amp; Dosage-Lock Badges
+              </h3>
+              <span id="matched-count-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-tealbrand/20 text-tealbrand font-bold">
+                0 Matched
+              </span>
+            </div>
+            <div id="matched-medicines-list" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Auto-Rerouted Banner -->
+          <div id="reroute-banner" class="hidden rounded-2xl p-4 bg-amber-500/15 border border-amber-400/70 shadow-lg">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="space-y-1 flex-1">
+                <div class="text-sm font-extrabold text-amber-300 flex items-center gap-2">
+                  <span>⚠️</span>
+                  <span data-i18n="rerouteBannerTitle">Auto-Rerouted to Nearest Stocked Kendra</span>
+                </div>
+                <p id="reroute-message" class="text-xs text-amber-100"></p>
+              </div>
+              <button onclick="reserveRecommendedKendra()" class="px-4 py-2.5 rounded-xl bg-emeraldbrand hover:bg-emerald-400 text-navy-950 font-extrabold text-xs transition shadow-md shrink-0" data-i18n="reserveRerouteBtn">
+                1-Tap Reserve Strip (15-Min Hold)
+              </button>
+            </div>
+          </div>
+
+          <!-- Pickup Token Ticket -->
+          <div id="reservation-ticket" class="hidden rounded-2xl p-4 bg-emeraldbrand/15 border border-emeraldbrand text-xs space-y-1.5"></div>
+
+          <!-- 8 Bengaluru Kendras (Haversine Sorted) -->
+          <div class="glass-card rounded-2xl p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-white flex items-center gap-2">
+                <span>📍</span>
+                <span data-i18n="kendraLocatorTitle">Smart Kendra Locator (Haversine from RR Nagar)</span>
+              </h3>
+              <span class="text-xs text-slate-400">12.9156, 77.5186</span>
+            </div>
+            <div id="kendra-cards-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: DISTRICT NODAL OFFICER ==================== -->
+    <section id="tab-nodal" class="hidden space-y-6">
+
+      <!-- KPI Cards & POS Daily Sync Simulator -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="glass-card rounded-2xl p-4">
+          <div class="text-xs text-slate-400" data-i18n="kpiKendras">Bengaluru Kendras</div>
+          <div id="kpi-total-kendras" class="text-2xl font-black text-white mt-1">8</div>
+        </div>
+        <div class="rounded-2xl p-4 bg-red-500/15 border border-red-500/40">
+          <div class="text-xs text-red-200 font-semibold" data-i18n="kpiCritical">Critical (DoS ≤ 3d)</div>
+          <div id="kpi-critical" class="text-2xl font-black text-red-400 mt-1">0</div>
+        </div>
+        <div class="rounded-2xl p-4 bg-amber-500/15 border border-amber-500/40">
+          <div class="text-xs text-amber-200 font-semibold" data-i18n="kpiWarning">Warning (3–6d)</div>
+          <div id="kpi-warning" class="text-2xl font-black text-amber-300 mt-1">0</div>
+        </div>
+        <div class="rounded-2xl p-4 bg-emeraldbrand/15 border border-emeraldbrand/40">
+          <div class="text-xs text-emerald-200 font-semibold" data-i18n="kpiHealthy">Healthy (&gt; 6d)</div>
+          <div id="kpi-healthy" class="text-2xl font-black text-emeraldbrand mt-1">0</div>
+        </div>
+        <div class="col-span-2 lg:col-span-1 glass-card rounded-2xl p-4 flex flex-col justify-between gap-2">
+          <div class="text-[11px] font-bold text-tealbrand uppercase" data-i18n="posSyncTitle">PMBI POS Sync Simulator</div>
+          <button onclick="triggerPosSync()" class="w-full py-2 rounded-lg bg-tealbrand hover:opacity-90 text-navy-950 font-extrabold text-xs transition" data-i18n="posSyncBtn">
+            ⚡ Simulate EOD POS Batch
+          </button>
+        </div>
+      </div>
+
+      <!-- 1-Click Inter-Kendra Redistribution + Chart -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 glass-card rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                <span>🚚</span>
+                <span data-i18n="redistTitle">1-Click Inter-Kendra Redistribution</span>
+              </h2>
+              <p class="text-xs text-slate-300" data-i18n="redistSub">
+                Pairs Critical Red Kendras (DoS ≤ 3d) with Surplus Donor Kendras
+              </p>
+            </div>
+            <button onclick="loadNodalDashboard()" class="px-3 py-1.5 rounded-lg bg-navy-900 border border-tealbrand/40 text-xs text-tealbrand font-semibold">
+              ↻ Refresh
+            </button>
+          </div>
+          <div id="recommendations-list" class="space-y-3"></div>
+        </div>
+
+        <div class="lg:col-span-5 glass-card rounded-2xl p-5 space-y-3">
+          <h3 class="text-sm font-bold text-white" data-i18n="kendraHealthChartTitle">Kendra Risk Distribution (8 Bengaluru Kendras)</h3>
+          <canvas id="nodalChart" height="210"></canvas>
+          <div class="pt-2 border-t border-slate-800 space-y-2">
+            <div class="text-xs font-bold text-tealbrand" data-i18n="posCsvLabel">Optional POS CSV Upload (kendra_id,drug_code,dispensed_qty)</div>
+            <div class="flex gap-2">
+              <input id="pos-csv-input" type="file" accept=".csv" class="text-[11px] text-slate-300 flex-1" />
+              <button onclick="uploadPosCsv()" class="px-3 py-1.5 rounded-lg bg-navy-900 border border-tealbrand/40 text-xs font-bold text-tealbrand">Upload CSV</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Audit Trail -->
+      <div id="audit-log-panel" class="glass-card rounded-2xl p-5 space-y-3 hidden">
+        <h3 class="text-sm font-bold text-emeraldbrand" data-i18n="auditLogTitle">Live Redistribution, Reservation &amp; POS Sync Audit Log</h3>
+        <div id="audit-log-list" class="space-y-2 text-xs max-h-48 overflow-y-auto scrollbar-thin"></div>
+      </div>
+
+      <!-- Live Inventory & DoS Risk Matrix -->
+      <div class="glass-card rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-base font-bold text-white" data-i18n="matrixTitle">
+            Live Inventory &amp; DoS Risk Matrix (Red &lt; 3d • Amber 3–6d • Green &gt; 6d)
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <select id="matrix-status-filter" onchange="renderMatrix()" class="bg-navy-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200">
+              <option value="ALL">All Statuses</option>
+              <option value="CRITICAL">Critical (≤ 3 days)</option>
+              <option value="WARNING">Warning (3–6 days)</option>
+              <option value="HEALTHY">Healthy (&gt; 6 days)</option>
+            </select>
+            <input id="matrix-search-input" oninput="renderMatrix()" type="text" placeholder="Filter Kendra or Medicine..." class="bg-navy-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-tealbrand" />
+          </div>
+        </div>
+        <div class="overflow-x-auto max-h-[420px] overflow-y-auto scrollbar-thin rounded-xl border border-slate-800">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-navy-950 text-slate-300 sticky top-0">
+              <tr>
+                <th class="p-3" data-i18n="colKendra">Kendra</th>
+                <th class="p-3" data-i18n="colDrug">Medicine &amp; Salt</th>
+                <th class="p-3 text-right" data-i18n="colStock">Stock</th>
+                <th class="p-3 text-right" data-i18n="colVelocity">Velocity/day</th>
+                <th class="p-3 text-right" data-i18n="colDoS">DoS (Days)</th>
+                <th class="p-3 text-center" data-i18n="colHealth">Risk</th>
+              </tr>
+            </thead>
+            <tbody id="health-matrix-body" class="divide-y divide-slate-800/80 bg-navy-900/40"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: IMPACT & SCALABILITY SIMULATOR ==================== -->
+    <section id="tab-impact" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-white" data-i18n="impactTitle">
+              Stage A &amp; Stage B National Scalability Simulator
+            </h2>
+            <p class="text-xs text-slate-300 mt-1" data-i18n="impactSub">
+              Slide from Bengaluru Pilot (8 Kendras) to Karnataka (1,400+ Kendras) and Pan-India PMBJP (20,500+ Kendras)
+            </p>
+          </div>
+          <span id="impact-tier-badge" class="px-3.5 py-1.5 rounded-full bg-tealbrand/20 text-tealbrand border border-tealbrand/40 text-xs font-bold">
+            Stage A: Bengaluru Pilot Network
+          </span>
+        </div>
+
+        <!-- Scale Slider & Quick Stage Buttons -->
+        <div class="bg-navy-950/80 rounded-2xl p-5 border border-slate-800 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-bold text-white">
+              Active Jan Aushadhi Kendras: <span id="slider-kendra-val" class="text-2xl font-black text-tealbrand ml-1">8</span>
+            </span>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="setScaleSlider(8)" class="px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 border border-tealbrand/40 text-xs font-bold text-tealbrand">Stage A: Bengaluru (8)</button>
+              <button onclick="setScaleSlider(1400)" class="px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 border border-emeraldbrand/40 text-xs font-bold text-emeraldbrand">Stage B: Karnataka (1,400)</button>
+              <button onclick="setScaleSlider(20500)" class="px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 border border-amber-400/50 text-xs font-bold text-amber-300">India PMBJP (20,500)</button>
+            </div>
+          </div>
+          <input id="impact-slider" type="range" min="8" max="20500" step="10" value="8" oninput="updateImpactSimulator(this.value)" class="w-full h-2 rounded-lg cursor-pointer" />
+        </div>
+
+        <!-- Impact KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-2xl p-5 bg-emeraldbrand/15 border border-emeraldbrand">
+            <div class="text-xs text-emerald-200 font-semibold" data-i18n="impSavingsCrores">Projected Annual Citizen Savings</div>
+            <div id="imp-crores" class="text-3xl font-black text-emeraldbrand mt-1">₹0.09 Cr</div>
+            <div id="imp-inr" class="text-[11px] text-emerald-200/80 mt-1">₹8,57,088 / year</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <div class="text-xs text-slate-400" data-i18n="impPatients">Chronic Households Served</div>
+            <div id="imp-patients" class="text-3xl font-black text-white mt-1">1,440</div>
+            <div class="text-[11px] text-slate-400 mt-1">Avg ₹5,952 saved / household / yr</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <div class="text-xs text-slate-400" data-i18n="impStockouts">Prevented Stockouts / Year</div>
+            <div id="imp-stockouts" class="text-3xl font-black text-tealbrand mt-1">336</div>
+            <div class="text-[11px] text-slate-400 mt-1">Via DoS ≤ 3d alerts &amp; auto-reroute</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <div class="text-xs text-slate-400" data-i18n="impDecoded">Rx Decoded Annually (RAM-Only)</div>
+            <div id="imp-decoded" class="text-3xl font-black text-white mt-1">17,280</div>
+            <div class="text-[11px] text-emeraldbrand mt-1">Zero PII stored on disk</div>
+          </div>
+        </div>
+
+        <!-- Chart.js Scalability Chart -->
+        <div class="bg-navy-950/80 rounded-2xl p-4 border border-slate-800">
+          <canvas id="impactChart" height="120"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ROUND 1 FEEDBACK MODAL / DRAWER ==================== -->
+  <div id="changelog-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-navy-900 border border-tealbrand/40 rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl">
+      <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">✅ Round 1 Jury Feedback Implemented</h3>
+          <p class="text-xs text-slate-300">Audit of Round 1 Jury Enhancements &amp; Team QuantumCrew Attribution</p>
+        </div>
+        <button onclick="closeChangelogModal()" class="px-3 py-1 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-200 text-sm font-bold">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4 scrollbar-thin">
+        <div id="modal-feedback-list" class="space-y-3"></div>
+        <div class="pt-3 border-t border-slate-800 space-y-2">
+          <div class="text-xs font-bold text-tealbrand uppercase">TECH_AND_ATTRIBUTION.md</div>
+          <pre id="modal-attribution-text" class="rounded-xl bg-navy-950 border border-slate-800 p-3 text-[11px] text-slate-200 font-mono whitespace-pre-wrap max-h-60 overflow-y-auto scrollbar-thin"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-slate-800 bg-navy-950/90 py-3 px-4 text-center text-xs text-slate-400">
+    AushadhiSetu • Team <span class="text-tealbrand font-semibold">QuantumCrew</span> • HackBites 4.0 (Connectivity + Health) • Zero-Retention Medical Privacy
+  </footer>
+
+  <script>
+    // ==================== STATE & BILINGUAL I18N ====================
+    let currentLang = 'en';
+    let lastScanResponse = null;
+    let currentDrugCodes = ['PMBJP-0101', 'PMBJP-0102', 'PMBJP-0104'];
+    let lastRerouteKendraId = null;
+    let nodalData = null;
+
+    let savingsChart = null;
+    let nodalChart = null;
+    let impactChart = null;
+
+    const ORIGIN = { lat: 12.9156, lng: 77.5186 };
+
+    // Auto-detect backend URL: works whether served by FastAPI (any port)
+    // OR opened directly via file:// or VS Code Live Server (port 5500).
+    let resolvedApiBase = null;
+    async function getApiBase() {
+      if (resolvedApiBase !== null) return resolvedApiBase;
+      const isDirectFileOrLiveServer =
+        window.location.protocol === 'file:' ||
+        ['5500', '5501', '3000', '5173'].includes(window.location.port);
+      const candidates = isDirectFileOrLiveServer
+        ? ['http://127.0.0.1:8000', 'http://127.0.0.1:8080', 'http://127.0.0.1:8001']
+        : ['', 'http://127.0.0.1:8000', 'http://127.0.0.1:8080'];
+
+      for (const base of candidates) {
+        try {
+          const probe = await fetch(`${base}/api/health`);
+          if (probe.ok) {
+            resolvedApiBase = base;
+            return base;
+          }
+        } catch (_) {}
+      }
+      resolvedApiBase = isDirectFileOrLiveServer ? 'http://127.0.0.1:8000' : '';
+      return resolvedApiBase;
+    }
+
+    async function apiFetch(path, options = {}) {
+      const base = await getApiBase();
+      return fetch(`${base}${path}`, options);
+    }
+
+    const I18N = {
+      en: {
+        appSubtitle: 'Connectivity + Health: Two-Sided Citizen & Public Pharmacy Bridge',
+        headerPrivacyBadge: 'Zero-Retention: Image Purged from RAM',
+        feedbackBtn: 'Round 1 Feedback Implemented',
+        resetBtn: 'Reset',
+        tabCitizen: 'Citizen Portal (Rx Decoder & Smart Rerouting)',
+        tabNodal: 'District Nodal Officer (Predictive Supply & Transfer)',
+        tabImpact: 'Impact & Scalability Simulator (Stage A & B)',
+        privacyAuditTitle: 'Zero-Retention: Image Purged from RAM',
+        verifiedAtLabel: 'Verified Timestamp:',
+        piiRedactedLabel: 'PII Redacted:',
+        scannerTitle: 'Multi-Drug Prescription Decoder',
+        presetsTitle: 'One-Click Realistic Sample Prescriptions',
+        presetChronic: '❤️ Chronic Cardiac + Diabetic Rx',
+        presetAcute: '🦠 Acute Infection Rx',
+        presetReroute: '⚠️ Out-of-Stock Reroute Test',
+        uploadPrompt: '📄 Drag & Drop Prescription Image / PDF (Processed strictly in RAM)',
+        uploadHint: 'io.BytesIO in-memory processing — never saved to disk or DB',
+        pasteRxLabel: 'Prescription Text Input',
+        scanBtn: '🔍 Scrub PII, Lock Dosage & Decode Generic Salts',
+        singleSearchTitle: 'Dosage-Locked Single Search',
+        dosageGuardrail: '🔒 1mg ≠ 2mg Safety Lock',
+        searchBtn: 'Search',
+        redactedPreviewTitle: 'Redacted Prescription Text (Post-Regex Scrub)',
+        savingsCardTitle: 'Consolidated Monthly & Annual Household Savings',
+        savingsCardSub: 'Branded Retail MRP vs. PMBJP Jan Aushadhi Generic Equivalents',
+        dosageVerifiedPill: '✔ Dosage-Locked Safety Verified',
+        brandMonthly: 'Branded MRP / mo',
+        jaMonthly: 'Jan Aushadhi / mo',
+        monthlySaved: 'Monthly Savings',
+        annualSaved: 'Annual Household Savings',
+        decodedTitle: 'Decoded Generic Salts & Dosage-Lock Badges',
+        rerouteBannerTitle: 'Auto-Rerouted to Nearest Stocked Kendra',
+        reserveRerouteBtn: '1-Tap Reserve Strip (15-Min Hold)',
+        kendraLocatorTitle: 'Smart Kendra Locator (Haversine from RR Nagar)',
+        reserveStripBtn: '1-Tap Reserve Strip (15-Min Hold)',
+        outOfStock: 'LOW / OUT OF STOCK',
+        inStock: 'CONFIRMED STOCK',
+        kpiKendras: 'Bengaluru Kendras',
+        kpiCritical: 'Critical (DoS ≤ 3d)',
+        kpiWarning: 'Warning (3–6d)',
+        kpiHealthy: 'Healthy (> 6d)',
+        posSyncTitle: 'PMBI POS Sync Simulator',
+        posSyncBtn: '⚡ Simulate EOD POS Batch',
+        redistTitle: '1-Click Inter-Kendra Redistribution',
+        redistSub: 'Pairs Critical Red Kendras (DoS ≤ 3d) with Surplus Donor Kendras',
+        approveTransferBtn: 'Approve & Dispatch Transfer',
+        kendraHealthChartTitle: 'Kendra Risk Distribution (8 Bengaluru Kendras)',
+        posCsvLabel: 'Optional POS CSV Upload (kendra_id,drug_code,dispensed_qty)',
+        auditLogTitle: 'Live Redistribution, Reservation & POS Sync Audit Log',
+        matrixTitle: 'Live Inventory & DoS Risk Matrix (Red < 3d • Amber 3–6d • Green > 6d)',
+        colKendra: 'Kendra',
+        colDrug: 'Medicine & Salt',
+        colStock: 'Stock',
+        colVelocity: 'Velocity/day',
+        colDoS: 'DoS (Days)',
+        colHealth: 'Risk',
+        impactTitle: 'Stage A & Stage B National Scalability Simulator',
+        impactSub: 'Slide from Bengaluru Pilot (8 Kendras) to Karnataka (1,400+ Kendras) and Pan-India PMBJP (20,500+ Kendras)',
+        impSavingsCrores: 'Projected Annual Citizen Savings',
+        impPatients: 'Chronic Households Served',
+        impStockouts: 'Prevented Stockouts / Year',
+        impDecoded: 'Rx Decoded Annually (RAM-Only)',
+      },
+      kn: {
+        appSubtitle: 'ಸಂಪರ್ಕ + ಆರೋಗ್ಯ: ನಾಗರಿಕ ಮತ್ತು ಸಾರ್ವಜನಿಕ ಔಷಧಾಲಯ ಸೇತುವೆ',
+        headerPrivacyBadge: 'ಶೂನ್ಯ-ಸಂಗ್ರಹಣೆ: ಚಿತ್ರ RAM ನಿಂದ ಅಳಿಸಲಾಗಿದೆ',
+        feedbackBtn: 'ರೌಂಡ್ 1 ಪ್ರತಿಕ್ರಿಯೆ ಅಳವಡಿಸಲಾಗಿದೆ',
+        resetBtn: 'ಮರುಹೊಂದಿಸಿ',
+        tabCitizen: 'ನಾಗರಿಕ ಪೋರ್ಟಲ್ (Rx ಡಿಕೋಡರ್ & ಸ್ಮಾರ್ಟ್ ರೀರೌಟ್)',
+        tabNodal: 'ಜಿಲ್ಲಾ ನೋಡಲ್ ಅಧಿಕಾರಿ (ಪೂರೈಕೆ & ವರ್ಗಾವಣೆ)',
+        tabImpact: 'ಪ್ರಭಾವ ಮತ್ತು ವಿಸ್ತರಣೆ ಸಿಮ್ಯುಲೇಟರ್ (ಹಂತ A & B)',
+        privacyAuditTitle: 'ಶೂನ್ಯ-ಸಂಗ್ರಹಣೆ: ಚಿತ್ರ RAM ನಿಂದ ಅಳಿಸಲಾಗಿದೆ',
+        verifiedAtLabel: 'ಪರಿಶೀಲಿಸಿದ ಸಮಯ:',
+        piiRedactedLabel: 'ಅಳಿಸಿದ PII:',
+        scannerTitle: 'ಬಹು-ಔಷಧಿ ಪ್ರಿಸ್ಕ್ರಿಪ್ಷನ್ ಡಿಕೋಡರ್',
+        presetsTitle: 'ಒಂದು-ಕ್ಲಿಕ್ ಮಾದರಿ ಪ್ರಿಸ್ಕ್ರಿಪ್ಷನ್‌ಗಳು',
+        presetChronic: '❤️ ದೀರ್ಘಕಾಲದ ಹೃದಯ + ಮಧುಮೇಹ Rx',
+        presetAcute: '🦠 ತೀವ್ರ ಸೋಂಕು Rx',
+        presetReroute: '⚠️ ಸ್ಟಾಕ್ ಇಲ್ಲದ ರೀರೌಟ್ ಪರೀಕ್ಷೆ',
+        uploadPrompt: '📄 ಪ್ರಿಸ್ಕ್ರಿಪ್ಷನ್ ಚಿತ್ರ / PDF ಎಳೆಯಿರಿ (RAM ನಲ್ಲಿ ಮಾತ್ರ ಪ್ರಕ್ರಿಯೆ)',
+        uploadHint: 'io.BytesIO ಮೆಮೊರಿ ಪ್ರಕ್ರಿಯೆ — ಡಿಸ್ಕ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗುವುದಿಲ್ಲ',
+        pasteRxLabel: 'ಪ್ರಿಸ್ಕ್ರಿಪ್ಷನ್ ಪಠ್ಯ',
+        scanBtn: '🔍 PII ಅಳಿಸಿ, ಡೋಸೇಜ್ ಲಾಕ್ ಮಾಡಿ & ಜೆನೆರಿಕ್ ಸಾಲ್ಟ್ ನೋಡಿ',
+        singleSearchTitle: 'ಡೋಸೇಜ್-ಲಾಕ್ ಏಕ ಔಷಧಿ ಹುಡುಕಾಟ',
+        dosageGuardrail: '🔒 1mg ≠ 2mg ಸುರಕ್ಷತಾ ಲಾಕ್',
+        searchBtn: 'ಹುಡುಕಿ',
+        redactedPreviewTitle: 'PII ಮರೆಮಾಚಿದ ಪ್ರಿಸ್ಕ್ರಿಪ್ಷನ್ ಪಠ್ಯ',
+        savingsCardTitle: 'ಒಟ್ಟು ಮಾಸಿಕ ಮತ್ತು ವಾರ್ಷಿಕ ಕುಟುಂಬ ಉಳಿತಾಯ',
+        savingsCardSub: 'ಬ್ರ್ಯಾಂಡೆಡ್ MRP vs PMBJP ಜನೌಷಧಿ ಜೆನೆರಿಕ್ ದರಗಳು',
+        dosageVerifiedPill: '✔ ಡೋಸೇಜ್-ಲಾಕ್ ಸುರಕ್ಷತೆ ಪರಿಶೀಲಿತ',
+        brandMonthly: 'ಬ್ರ್ಯಾಂಡೆಡ್ MRP / ತಿಂಗಳು',
+        jaMonthly: 'ಜನೌಷಧಿ / ತಿಂಗಳು',
+        monthlySaved: 'ಮಾಸಿಕ ಉಳಿತಾಯ',
+        annualSaved: 'ವಾರ್ಷಿಕ ಕುಟುಂಬ ಉಳಿತಾಯ',
+        decodedTitle: 'ಡಿಕೋಡ್ ಮಾಡಿದ ಜೆನೆರಿಕ್ ಸಾಲ್ಟ್‌ಗಳು',
+        rerouteBannerTitle: 'ಹತ್ತಿರದ ಸ್ಟಾಕ್ ಇರುವ ಕೇಂದ್ರಕ್ಕೆ ಆಟೋ-ರೀರೌಟ್ ಮಾಡಲಾಗಿದೆ',
+        reserveRerouteBtn: '1-ಟ್ಯಾಪ್ ಸ್ಟ್ರಿಪ್ ಕಾಯ್ದಿರಿಸಿ (15-ನಿಮಿಷ ಹೋಲ್ಡ್)',
+        kendraLocatorTitle: 'ಸ್ಮಾರ್ಟ್ ಕೇಂದ್ರ ಲೊಕೇಟರ್ (RR ನಗರದಿಂದ ಹ್ಯಾವರ್ಸೈನ್ ದೂರ)',
+        reserveStripBtn: '1-ಟ್ಯಾಪ್ ಸ್ಟ್ರಿಪ್ ಕಾಯ್ದಿರಿಸಿ (15-ನಿಮಿಷ ಹೋಲ್ಡ್)',
+        outOfStock: 'ಸ್ಟಾಕ್ ಕಡಿಮೆ / ಖಾಲಿ',
+        inStock: 'ಸ್ಟಾಕ್ ಲಭ್ಯವಿದೆ',
+        kpiKendras: 'ಬೆಂಗಳೂರು ಕೇಂದ್ರಗಳು',
+        kpiCritical: 'ತುರ್ತು (DoS ≤ 3 ದಿನ)',
+        kpiWarning: 'ಎಚ್ಚರಿಕೆ (3–6 ದಿನ)',
+        kpiHealthy: 'ಆರೋಗ್ಯಕರ (> 6 ದಿನ)',
+        posSyncTitle: 'PMBI POS ಸಿಂಕ್ ಸಿಮ್ಯುಲೇಟರ್',
+        posSyncBtn: '⚡ ದಿನಾಂತ್ಯದ POS ಬ್ಯಾಚ್ ಚಲಾಯಿಸಿ',
+        redistTitle: '1-ಕ್ಲಿಕ್ ಅಂತರ್-ಕೇಂದ್ರ ಸ್ಟಾಕ್ ವರ್ಗಾವಣೆ',
+        redistSub: 'ತುರ್ತು ಕೆಂಪು ಕೇಂದ್ರಗಳನ್ನು ಹೆಚ್ಚುವರಿ ದಾನಿ ಕೇಂದ್ರಗಳೊಂದಿಗೆ ಜೋಡಿಸುತ್ತದೆ',
+        approveTransferBtn: 'ಅನುಮೋದಿಸಿ & ವರ್ಗಾವಣೆ ಕಳುಹಿಸಿ',
+        kendraHealthChartTitle: 'ಕೇಂದ್ರ ಅಪಾಯ ವಿತರಣೆ (8 ಬೆಂಗಳೂರು ಕೇಂದ್ರಗಳು)',
+        posCsvLabel: 'ಐಚ್ಛಿಕ POS CSV ಅಪ್‌ಲೋಡ್',
+        auditLogTitle: 'ಲೈವ್ ವರ್ಗಾವಣೆ, ಕಾಯ್ದಿರಿಸುವಿಕೆ & POS ಲಾಗ್',
+        matrixTitle: 'ಲೈವ್ ಸ್ಟಾಕ್ & DoS ಅಪಾಯ ಮ್ಯಾಟ್ರಿಕ್ಸ್',
+        colKendra: 'ಕೇಂದ್ರ',
+        colDrug: 'ಔಷಧಿ ಮತ್ತು ಸಾಲ್ಟ್',
+        colStock: 'ಸ್ಟಾಕ್',
+        colVelocity: 'ದೈನಂದಿನ ಮಾರಾಟ',
+        colDoS: 'DoS (ದಿನಗಳು)',
+        colHealth: 'ಸ್ಥಿತಿ',
+        impactTitle: 'ಹಂತ A & ಹಂತ B ರಾಷ್ಟ್ರೀಯ ವಿಸ್ತರಣೆ ಸಿಮ್ಯುಲೇಟರ್',
+        impactSub: 'ಬೆಂಗಳೂರು ಪೈಲಟ್ (8) ನಿಂದ ಕರ್ನಾಟಕ (1,400+) ಮತ್ತು ಭಾರತ PMBJP (20,500+) ವರೆಗೆ',
+        impSavingsCrores: 'ಅಂದಾಜು ವಾರ್ಷಿಕ ನಾಗರಿಕ ಉಳಿತಾಯ',
+        impPatients: 'ದೀರ್ಘಕಾಲದ ಕುಟುಂಬಗಳು',
+        impStockouts: 'ತಡೆದ ಸ್ಟಾಕ್ ಕೊರತೆಗಳು / ವರ್ಷ',
+        impDecoded: 'ವಾರ್ಷಿಕ Rx ಡಿಕೋಡ್ (RAM-ಮಾತ್ರ)',
+      },
+    };
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+    }
+
+    function applyTranslations() {
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        el.textContent = t(el.getAttribute('data-i18n'));
+      });
+      document.getElementById('lang-label').textContent = currentLang === 'en' ? 'ಕನ್ನಡ' : 'English';
+      if (lastScanResponse) renderCitizenResults(lastScanResponse);
+      if (nodalData) renderNodalDashboard(nodalData);
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'kn' : 'en';
+      applyTranslations();
+    }
+
+    function showToast(msg, isError = false) {
+      const box = document.getElementById('toast-box');
+      box.textContent = msg;
+      box.className = `fixed bottom-5 right-5 z-50 max-w-md px-4 py-3 rounded-xl text-sm shadow-2xl border ${
+        isError ? 'bg-red-950/95 border-red-400 text-red-100' : 'bg-navy-800/95 border-emeraldbrand text-emerald-100'
+      }`;
+      box.classList.remove('hidden');
+      setTimeout(() => box.classList.add('hidden'), 4500);
+    }
+
+    // ==================== TAB NAVIGATION ====================
+    function switchTab(name) {
+      ['citizen', 'nodal', 'impact'].forEach((tab) => {
+        const sec = document.getElementById(`tab-${tab}`);
+        const btn = document.getElementById(`tab-btn-${tab}`);
+        if (tab === name) {
+          sec.classList.remove('hidden');
+          btn.className = 'tab-active px-4 py-2 rounded-lg text-sm transition flex items-center gap-2';
+        } else {
+          sec.classList.add('hidden');
+          btn.className = 'bg-navy-800 text-slate-200 hover:bg-navy-700 px-4 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 border border-slate-700';
+        }
+      });
+      if (name === 'nodal') loadNodalDashboard();
+      if (name === 'impact') updateImpactSimulator(document.getElementById('impact-slider').value);
+    }
+
+    // ==================== CITIZEN PORTAL ====================
+    async function loadPreset(presetKey) {
+      try {
+        const res = await apiFetch('/api/presets');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const preset = data.presets[presetKey];
+        if (preset) {
+          document.getElementById('rx-text-input').value = preset.text;
+          document.getElementById('rx-file-input').value = '';
+          document.getElementById('selected-file-name').textContent = t('uploadHint');
+          await scanPrescription(presetKey);
+        }
+      } catch (err) {
+        showToast('Backend not reachable. Run: python run.py (Error: ' + err.message + ')', true);
+      }
+    }
+
+    function handleFileSelected(event) {
+      const file = event.target.files[0];
+      if (file) {
+        document.getElementById('selected-file-name').textContent = `RAM-Only File: ${file.name}`;
+        scanPrescription('');
+      }
+    }
+
+    function handleFileDrop(event) {
+      event.preventDefault();
+      event.currentTarget.classList.remove('border-emeraldbrand', 'bg-navy-800');
+      const file = event.dataTransfer.files[0];
+      if (file) {
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        document.getElementById('rx-file-input').files = dt.files;
+        document.getElementById('selected-file-name').textContent = `RAM-Only File: ${file.name}`;
+        scanPrescription('');
+      }
+    }
+
+    async function scanPrescription(presetKey = '') {
+      const fileInput = document.getElementById('rx-file-input');
+      const textVal = document.getElementById('rx-text-input').value.trim();
+      const formData = new FormData();
+      formData.append('lat', ORIGIN.lat);
+      formData.append('lng', ORIGIN.lng);
+
+      if (fileInput.files.length > 0 && !presetKey) {
+        formData.append('file', fileInput.files[0]);
+      } else if (presetKey) {
+        formData.append('preset', presetKey);
+      } else if (textVal) {
+        formData.append('text', textVal);
+      } else {
+        formData.append('preset', 'reroute');
+      }
+
+      try {
+        const res = await apiFetch('/api/scan-prescription', { method: 'POST', body: formData });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        lastScanResponse = data;
+        currentDrugCodes = data.match_result.matched_medicines.map((m) => m.drug_code);
+        renderCitizenResults(data);
+      } catch (err) {
+        showToast('Scan error: ' + err.message, true);
+      }
+    }
+
+    function quickSearchPreset(q) {
+      document.getElementById('quick-search-input').value = q;
+      runSingleSearch();
+    }
+
+    async function runSingleSearch() {
+      const q = document.getElementById('quick-search-input').value.trim();
+      if (!q) return;
+      try {
+        const res = await apiFetch(`/api/search?q=${encodeURIComponent(q)}&lat=${ORIGIN.lat}&lng=${ORIGIN.lng}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        if (!data.found) {
+          showToast(data.message, true);
+          document.getElementById('matched-medicines-list').innerHTML = `
+            <div class="rounded-xl p-4 bg-red-500/15 border border-red-400/50 text-xs text-red-100">
+              <div class="font-bold text-red-300 mb-1">🔒 Dosage-Lock Safety Guardrail Triggered</div>
+              <div>${data.message}</div>
+            </div>
+          `;
+          document.getElementById('matched-count-badge').textContent = '0 Matched';
+          document.getElementById('sum-brand').textContent = '₹0';
+          document.getElementById('sum-ja').textContent = '₹0';
+          document.getElementById('sum-monthly').textContent = '₹0';
+          document.getElementById('sum-annual').textContent = '₹0/yr';
+          renderKendras(data.kendra_availability);
+          return;
+        }
+
+        const m = data.match;
+        currentDrugCodes = [m.drug_code];
+        lastScanResponse = {
+          ocr_engine: 'dosage-lock-search',
+          privacy: {
+            scrubbed_text: `Dosage-Locked Single Query: ${q}`,
+            pii_items_redacted: 0,
+            RAM_PURGED: true,
+            verification_timestamp: new Date().toISOString(),
+            purge_receipt: 'RAM-SEARCH-LOCKED',
+          },
+          match_result: {
+            matched_medicines: [m],
+            matched_count: 1,
+            savings_summary: {
+              total_brand_monthly: m.brand_mrp,
+              total_jan_aushadhi_monthly: m.jan_aushadhi_mrp,
+              monthly_savings: m.monthly_savings,
+              annual_household_savings: m.annual_household_savings,
+            },
+          },
+          kendra_availability: data.kendra_availability,
+        };
+        renderCitizenResults(lastScanResponse);
+      } catch (err) {
+        showToast('Search failed: ' + err.message, true);
+      }
+    }
+
+    function renderCitizenResults(data) {
+      const { privacy, match_result, kendra_availability, ocr_engine } = data;
+
+      document.getElementById('scrubbed-preview').textContent = privacy.scrubbed_text || '';
+      document.getElementById('stat-pii-count').textContent = privacy.pii_items_redacted ?? 0;
+      document.getElementById('stat-ocr-engine').textContent = ocr_engine || 'RAM';
+      document.getElementById('purge-receipt-pill').textContent = privacy.purge_receipt || 'RAM-PURGED';
+      document.getElementById('purge-timestamp').textContent = privacy.verification_timestamp || '—';
+      document.getElementById('ram-purged-flag').textContent = `RAM_PURGED: ${privacy.RAM_PURGED ? 'True' : 'False'}`;
+
+      const s = match_result.savings_summary;
+      document.getElementById('sum-brand').textContent = `₹${Math.round(s.total_brand_monthly)}`;
+      document.getElementById('sum-ja').textContent = `₹${Math.round(s.total_jan_aushadhi_monthly)}`;
+      document.getElementById('sum-monthly').textContent = `₹${Math.round(s.monthly_savings)}`;
+      document.getElementById('sum-annual').textContent = `₹${Math.round(s.annual_household_savings).toLocaleString('en-IN')}/yr`;
+
+      renderSavingsChart(match_result.matched_medicines);
+
+      document.getElementById('matched-count-badge').textContent = `${match_result.matched_count} Matched`;
+      const listEl = document.getElementById('matched-medicines-list');
+      listEl.innerHTML = match_result.matched_medicines
+        .map(
+          (m) => `
+        <div class="rounded-xl p-3.5 bg-navy-950/80 border border-slate-700/80 flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-sm font-bold text-white">${m.brand_name}</span>
+              <span class="text-slate-400 text-xs">→</span>
+              <span class="text-sm font-extrabold text-tealbrand">${m.generic_salt} (${m.dosage_display})</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-[11px]">
+              <span class="px-2 py-0.5 rounded bg-emeraldbrand/20 text-emeraldbrand border border-emeraldbrand/40 font-bold">
+                ${m.dosage_lock_badge}
+              </span>
+              <span class="px-2 py-0.5 rounded bg-navy-800 text-slate-300 border border-slate-700 font-mono">
+                ${m.drug_code}
+              </span>
+              <span class="text-slate-400">${m.pack_size} • ${m.confidence_pct}% match</span>
+            </div>
+          </div>
+          <div class="text-right">
+            <div class="text-xs text-slate-400">
+              <span class="line-through text-red-300">₹${m.brand_mrp}</span>
+              <span class="mx-1">→</span>
+              <span class="text-base font-black text-tealbrand">₹${m.jan_aushadhi_mrp}</span>
+            </div>
+            <div class="text-xs font-bold text-emeraldbrand">
+              Save ₹${m.per_strip_savings}/strip (₹${m.annual_household_savings.toLocaleString('en-IN')}/yr)
+            </div>
+          </div>
+        </div>
+      `
+        )
+        .join('');
+
+      renderKendras(kendra_availability);
+    }
+
+    function renderSavingsChart(meds) {
+      if (typeof Chart === 'undefined') return;
+      const ctx = document.getElementById('savingsChart').getContext('2d');
+      if (savingsChart) savingsChart.destroy();
+      savingsChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: meds.map((m) => m.brand_name),
+          datasets: [
+            {
+              label: 'Branded MRP (₹)',
+              data: meds.map((m) => m.brand_mrp),
+              backgroundColor: 'rgba(248, 113, 113, 0.75)',
+              borderRadius: 6,
+            },
+            {
+              label: 'Jan Aushadhi MRP (₹)',
+              data: meds.map((m) => m.jan_aushadhi_mrp),
+              backgroundColor: 'rgba(16, 185, 129, 0.85)',
+              borderRadius: 6,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { labels: { color: '#CBD5E1', font: { size: 11 } } } },
+          scales: {
+            x: { ticks: { color: '#CBD5E1', font: { size: 11 } }, grid: { display: false } },
+            y: { ticks: { color: '#94A3B8', font: { size: 10 } }, grid: { color: 'rgba(148,163,184,0.1)' } },
+          },
+        },
+      });
+    }
+
+    function renderKendras(kendraAvail) {
+      const rerouteBanner = document.getElementById('reroute-banner');
+      if (kendraAvail.reroute && kendraAvail.reroute.triggered) {
+        rerouteBanner.classList.remove('hidden');
+        document.getElementById('reroute-message').textContent = kendraAvail.reroute.message;
+        lastRerouteKendraId = kendraAvail.reroute.recommended_kendra_id;
+      } else {
+        rerouteBanner.classList.add('hidden');
+        lastRerouteKendraId = null;
+      }
+
+      document.getElementById('kendra-cards-list').innerHTML = kendraAvail.kendras
+        .map((k, idx) => {
+          const isTarget = lastRerouteKendraId === k.kendra_id;
+          const cardCls = !k.healthy_stock
+            ? 'border-red-500/50 bg-red-950/20'
+            : isTarget
+            ? 'border-emeraldbrand bg-emeraldbrand/10 ring-1 ring-emeraldbrand/50'
+            : 'border-slate-700/80 bg-navy-950/80';
+
+          const badge = !k.healthy_stock
+            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-500/20 text-red-300 border border-red-500/40">${t('outOfStock')}</span>`
+            : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emeraldbrand/20 text-emeraldbrand border border-emeraldbrand/40">${t('inStock')}</span>`;
+
+          const itemsHtml = k.requested_items
+            .map((it) => {
+              const cls =
+                it.stock <= 0
+                  ? 'bg-red-500/20 text-red-300 border-red-500/40'
+                  : it.stock <= 2
+                  ? 'bg-amber-500/20 text-amber-200 border-amber-500/40'
+                  : 'bg-navy-800 text-slate-200 border-slate-700';
+              return `<div class="flex items-center justify-between px-2.5 py-1 rounded-lg border text-[11px] ${cls}">
+                <span class="truncate mr-2">${it.brand_name}</span>
+                <span class="font-bold shrink-0">${it.stock} strips</span>
+              </div>`;
+            })
+            .join('');
+
+          return `
+          <div class="rounded-xl p-3.5 border ${cardCls} flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    ${idx === 0 ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-tealbrand/20 text-tealbrand font-bold">CLOSEST</span>' : ''}
+                    ${isTarget ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emeraldbrand text-navy-950 font-black">REROUTED TARGET</span>' : ''}
+                  </div>
+                  <h4 class="text-sm font-bold text-white mt-0.5">${k.name}</h4>
+                  <p class="text-[11px] text-slate-400">${k.address}</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-sm font-black text-tealbrand">${k.distance_km} km</div>
+                  <div class="mt-1">${badge}</div>
+                </div>
+              </div>
+              <div class="space-y-1">${itemsHtml}</div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-800">
+              <span class="text-[10px] text-slate-400">${k.hours}</span>
+              <button
+                ${!k.all_in_stock ? 'disabled' : ''}
+                onclick="reserveAtKendra('${k.kendra_id}')"
+                class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                  k.all_in_stock ? 'bg-emeraldbrand hover:bg-emerald-400 text-navy-950' : 'bg-slate-800 text-slate-500 cursor-not-allowed'
+                }"
+              >
+                ${t('reserveStripBtn')}
+              </button>
+            </div>
+          </div>
+        `;
+        })
+        .join('');
+    }
+
+    async function reserveRecommendedKendra() {
+      if (lastRerouteKendraId) await reserveAtKendra(lastRerouteKendraId);
+    }
+
+    async function reserveAtKendra(kendraId) {
+      try {
+        const res = await apiFetch('/api/reserve', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            kendra_id: kendraId,
+            drug_codes: currentDrugCodes,
+            lat: ORIGIN.lat,
+            lng: ORIGIN.lng,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.detail || 'Reservation failed', true);
+          return;
+        }
+        const r = data.reservation;
+        const ticket = document.getElementById('reservation-ticket');
+        ticket.classList.remove('hidden');
+        ticket.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-extrabold text-emeraldbrand text-sm">
+              🎟️ Pickup Token: <span class="font-mono">${r.pickup_token}</span> (${r.hold_duration} Counter Hold)
+            </div>
+            <span class="font-semibold text-emerald-200">${r.kendra_name}</span>
+          </div>
+          <div class="text-slate-200">
+            Reserved: ${r.reserved_items.map((i) => `${i.brand_name} (${i.dosage_display}) × ${i.quantity} [Remaining: ${i.remaining_stock}]`).join(' • ')}
+          </div>
+        `;
+        if (lastScanResponse) lastScanResponse.kendra_availability = data.kendra_availability;
+        renderKendras(data.kendra_availability);
+        showToast(`Reserved! Pickup Token ${r.pickup_token} (15-Min Hold)`);
+        loadNodalDashboard();
+      } catch (err) {
+        showToast('Reservation error: ' + err.message, true);
+      }
+    }
+
+    // ==================== TAB 2: NODAL OFFICER ====================
+    async function loadNodalDashboard() {
+      try {
+        const res = await apiFetch('/api/nodal/dashboard');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        nodalData = await res.json();
+        renderNodalDashboard(nodalData);
+      } catch (err) {
+        showToast('Failed to load Nodal dashboard: ' + err.message, true);
+      }
+    }
+
+    function renderNodalDashboard(data) {
+      const s = data.summary;
+      document.getElementById('kpi-total-kendras').textContent = s.total_kendras;
+      document.getElementById('kpi-critical').textContent = s.critical_alerts;
+      document.getElementById('kpi-warning').textContent = s.warning_alerts;
+      document.getElementById('kpi-healthy').textContent = s.healthy_cells;
+      document.getElementById('nodal-alert-pill').textContent = s.critical_alerts;
+
+      const recEl = document.getElementById('recommendations-list');
+      if (!data.recommendations.length) {
+        recEl.innerHTML = `<div class="p-4 rounded-xl bg-emeraldbrand/10 border border-emeraldbrand/40 text-xs text-emerald-200">✅ No critical stockout risks (DoS ≤ 3 days) across Bengaluru Kendras.</div>`;
+      } else {
+        recEl.innerHTML = data.recommendations
+          .map(
+            (r) => `
+          <div class="rounded-xl p-4 bg-navy-950/90 border border-red-500/40 flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-1 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-red-500/20 text-red-300 border border-red-500/40">
+                  DoS ${r.target_dos}d (${r.target_stock} strips)
+                </span>
+                <span class="text-sm font-bold text-white">${r.brand_name} (${r.dosage_display})</span>
+                <span class="text-xs font-mono text-tealbrand">${r.distance_km} km</span>
+              </div>
+              <div class="text-xs text-slate-300">
+                Transfer <strong class="text-emeraldbrand">${r.recommended_qty} strips</strong> from
+                <strong>${r.source_kendra_name}</strong> [Surplus: ${r.source_stock}] →
+                <strong>${r.target_kendra_name}</strong> [Critical: ${r.target_stock} strips]
+                (Projected DoS: <strong class="text-emeraldbrand">${r.projected_target_dos}d</strong>)
+              </div>
+            </div>
+            <button
+              onclick="executeTransfer('${r.source_kendra_id}','${r.target_kendra_id}','${r.drug_code}',${r.recommended_qty})"
+              class="px-4 py-2 rounded-lg bg-gradient-to-r from-tealbrand to-emeraldbrand text-navy-950 font-extrabold text-xs hover:opacity-95 transition shrink-0"
+            >
+              🚚 ${t('approveTransferBtn')}
+            </button>
+          </div>
+        `
+          )
+          .join('');
+      }
+
+      renderNodalChart(data.per_kendra_health);
+
+      const auditPanel = document.getElementById('audit-log-panel');
+      const auditList = document.getElementById('audit-log-list');
+      if (data.audit_logs && data.audit_logs.length > 0) {
+        auditPanel.classList.remove('hidden');
+        auditList.innerHTML = data.audit_logs
+          .map(
+            (ev) => `
+          <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-navy-950 border border-slate-800">
+            <div>
+              <span class="font-mono font-bold text-emeraldbrand">${ev.event_id}</span>
+              <span class="mx-1.5 text-slate-500">•</span>
+              <span class="text-slate-200">${ev.summary}</span>
+            </div>
+            <span class="text-[11px] font-mono text-slate-400">${ev.timestamp}</span>
+          </div>
+        `
+          )
+          .join('');
+      } else {
+        auditPanel.classList.add('hidden');
+      }
+
+      renderMatrix();
+    }
+
+    function renderNodalChart(perKendra) {
+      if (typeof Chart === 'undefined') return;
+      const ctx = document.getElementById('nodalChart').getContext('2d');
+      if (nodalChart) nodalChart.destroy();
+      nodalChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: perKendra.map((k) => k.kendra_name.replace(' Kendra', '')),
+          datasets: [
+            { label: 'Critical (≤3d)', data: perKendra.map((k) => k.critical), backgroundColor: '#EF4444' },
+            { label: 'Warning (3-6d)', data: perKendra.map((k) => k.warning), backgroundColor: '#F59E0B' },
+            { label: 'Healthy (>6d)', data: perKendra.map((k) => k.healthy), backgroundColor: '#10B981' },
+          ],
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { labels: { color: '#CBD5E1', font: { size: 10 } } } },
+          scales: {
+            x: { stacked: true, ticks: { color: '#CBD5E1', font: { size: 9 } }, grid: { display: false } },
+            y: { stacked: true, ticks: { color: '#94A3B8', font: { size: 10 } }, grid: { color: 'rgba(148,163,184,0.1)' } },
+          },
+        },
+      });
+    }
+
+    function renderMatrix() {
+      if (!nodalData) return;
+      const statusFilter = document.getElementById('matrix-status-filter').value;
+      const q = document.getElementById('matrix-search-input').value.trim().toLowerCase();
+      const rows = nodalData.health_matrix.filter((r) => {
+        if (statusFilter !== 'ALL' && r.status !== statusFilter) return false;
+        if (q && !r.kendra_name.toLowerCase().includes(q) && !r.brand_name.toLowerCase().includes(q) && !r.generic_salt.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById('health-matrix-body').innerHTML = rows
+        .map((r) => {
+          const badge =
+            r.status === 'CRITICAL'
+              ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-500/20 text-red-300 border border-red-500/40">CRITICAL</span>'
+              : r.status === 'WARNING'
+              ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">WARNING</span>'
+              : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emeraldbrand/20 text-emeraldbrand border border-emeraldbrand/40">HEALTHY</span>';
+          return `
+          <tr class="hover:bg-navy-800/60">
+            <td class="p-3 font-medium text-white">${r.kendra_name}</td>
+            <td class="p-3">
+              <div class="font-semibold text-slate-200">${r.brand_name}</div>
+              <div class="text-[11px] text-tealbrand">${r.generic_salt} (${r.dosage_display})</div>
+            </td>
+            <td class="p-3 text-right font-mono font-bold text-white">${r.stock}</td>
+            <td class="p-3 text-right font-mono text-slate-300">${r.daily_velocity}/d</td>
+            <td class="p-3 text-right font-mono font-bold ${r.status === 'CRITICAL' ? 'text-red-400' : r.status === 'WARNING' ? 'text-amber-300' : 'text-emeraldbrand'}">${r.dos}d</td>
+            <td class="p-3 text-center">${badge}</td>
+          </tr>
+        `;
+        })
+        .join('');
+    }
+
+    async function executeTransfer(src, tgt, code, qty) {
+      try {
+        const res = await apiFetch('/api/nodal/transfer', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ source_kendra_id: src, target_kendra_id: tgt, drug_code: code, quantity: qty }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.detail || 'Transfer failed', true);
+          return;
+        }
+        nodalData = data.dashboard;
+        renderNodalDashboard(nodalData);
+        showToast(`Dispatched ${data.transfer.transfer_id}: +${qty} strips → ${data.transfer.target_kendra_name}`);
+        await refreshCitizenKendras();
+      } catch (err) {
+        showToast('Transfer error: ' + err.message, true);
+      }
+    }
+
+    async function triggerPosSync() {
+      try {
+        const res = await apiFetch('/api/nodal/pos-sync', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({}),
+        });
+        const data = await res.json();
+        nodalData = data.dashboard;
+        renderNodalDashboard(nodalData);
+        showToast(`POS Sync ${data.sync.sync_id}: ${data.sync.strips_dispensed} strips dispensed across ${data.sync.lines_processed} SKUs`);
+        await refreshCitizenKendras();
+      } catch (err) {
+        showToast('POS sync error: ' + err.message, true);
+      }
+    }
+
+    async function uploadPosCsv() {
+      const inp = document.getElementById('pos-csv-input');
+      if (!inp.files.length) {
+        await triggerPosSync();
+        return;
+      }
+      const fd = new FormData();
+      fd.append('file', inp.files[0]);
+      const res = await apiFetch('/api/nodal/pos-sync', { method: 'POST', body: fd });
+      const data = await res.json();
+      nodalData = data.dashboard;
+      renderNodalDashboard(nodalData);
+      showToast(`CSV Sync ${data.sync.sync_id}: ${data.sync.strips_dispensed} strips processed`);
+      await refreshCitizenKendras();
+    }
+
+    async function refreshCitizenKendras() {
+      const res = await apiFetch(`/api/kendras?drug_codes=${encodeURIComponent(currentDrugCodes.join(','))}&lat=${ORIGIN.lat}&lng=${ORIGIN.lng}`);
+      const avail = await res.json();
+      if (lastScanResponse) lastScanResponse.kendra_availability = avail;
+      renderKendras(avail);
+    }
+
+    // ==================== TAB 3: IMPACT & SCALABILITY ====================
+    function setScaleSlider(val) {
+      document.getElementById('impact-slider').value = val;
+      updateImpactSimulator(val);
+    }
+
+    async function updateImpactSimulator(val) {
+      document.getElementById('slider-kendra-val').textContent = Number(val).toLocaleString('en-IN');
+      try {
+        const res = await apiFetch(`/api/impact-metrics?kendras=${val}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const d = await res.json();
+        document.getElementById('impact-tier-badge').textContent = d.deployment_tier;
+        document.getElementById('imp-crores').textContent = `₹${d.annual_citizen_savings_crores.toLocaleString('en-IN')} Cr`;
+        document.getElementById('imp-inr').textContent = `₹${d.annual_citizen_savings_inr.toLocaleString('en-IN')} / year`;
+        document.getElementById('imp-patients').textContent = d.chronic_patients_served.toLocaleString('en-IN');
+        document.getElementById('imp-stockouts').textContent = d.prevented_stockouts_annual.toLocaleString('en-IN');
+        document.getElementById('imp-decoded').textContent = d.prescriptions_decoded_annual.toLocaleString('en-IN');
+
+        if (typeof Chart === 'undefined') return;
+        const ctx = document.getElementById('impactChart').getContext('2d');
+        if (impactChart) impactChart.destroy();
+        impactChart = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['Current Selection', ...d.milestones.map((m) => m.label)],
+            datasets: [
+              {
+                label: 'Projected Annual Citizen Savings (₹ Crores)',
+                data: [d.annual_citizen_savings_crores, ...d.milestones.map((m) => m.crores)],
+                backgroundColor: ['#00B4D8', '#38BDF8', '#10B981', '#F59E0B'],
+                borderRadius: 8,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { labels: { color: '#CBD5E1' } } },
+            scales: {
+              x: { ticks: { color: '#CBD5E1' }, grid: { display: false } },
+              y: { ticks: { color: '#94A3B8' }, grid: { color: 'rgba(148,163,184,0.1)' } },
+            },
+          },
+        });
+      } catch (err) {
+        showToast('Impact simulator error: ' + err.message, true);
+      }
+    }
+
+    // ==================== CHANGELOG MODAL ====================
+    async function openChangelogModal() {
+      document.getElementById('changelog-modal').classList.remove('hidden');
+      const [fbRes, attrRes] = await Promise.all([apiFetch('/api/feedback-log'), apiFetch('/api/tech-attribution')]);
+      const fb = await fbRes.json();
+      const attr = await attrRes.json();
+      document.getElementById('modal-feedback-list').innerHTML = fb.items
+        .map(
+          (i) => `
+        <div class="rounded-xl p-3.5 bg-navy-950 border border-emeraldbrand/35 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sm text-white">${i.id}: ${i.title}</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emeraldbrand/20 text-emeraldbrand">✓ ${i.status}</span>
+          </div>
+          <div class="text-xs text-slate-300"><strong>Round 1 Jury Feedback:</strong> ${i.jury_feedback}</div>
+          <div class="text-xs text-tealbrand">${i.resolution}</div>
+          <div class="text-[11px] font-mono text-slate-400">Owner Module: ${i.module}</div>
+        </div>
+      `
+        )
+        .join('');
+      document.getElementById('modal-attribution-text').textContent = attr.content;
+    }
+
+    function closeChangelogModal() {
+      document.getElementById('changelog-modal').classList.add('hidden');
+    }
+
+    async function resetDemo() {
+      await apiFetch('/api/demo-reset', { method: 'POST' });
+      document.getElementById('reservation-ticket').classList.add('hidden');
+      await loadPreset('reroute');
+      await loadNodalDashboard();
+      showToast('Live JSON inventory reset to baseline seed!');
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadPreset('reroute');
+      await loadNodalDashboard();
+    });
+  </script>
+</body>
+</html>

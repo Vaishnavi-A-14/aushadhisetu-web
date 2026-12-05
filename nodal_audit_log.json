@@ -1,0 +1,41 @@
+[
+  {
+    "event_id": "TRF-D7E674",
+    "type": "INTER_KENDRA_TRANSFER",
+    "drug_code": "PMBJP-0106",
+    "brand_name": "Dolo 650",
+    "source_kendra_id": "KND-BLR-04",
+    "source_name": "Jayanagar 4th Block Kendra",
+    "target_kendra_id": "KND-BLR-08",
+    "target_name": "Electronic City Kendra",
+    "quantity": 35,
+    "summary": "Transferred 35 strips of Dolo 650 from Jayanagar 4th Block Kendra \u2192 Electronic City Kendra",
+    "timestamp": "2026-12-05T17:20:26.419165+00:00"
+  },
+  {
+    "event_id": "TRF-CA9D8C",
+    "type": "INTER_KENDRA_TRANSFER",
+    "drug_code": "PMBJP-0104",
+    "brand_name": "Pan-D",
+    "source_kendra_id": "KND-BLR-02",
+    "source_name": "Kengeri Satellite Town Kendra",
+    "target_kendra_id": "KND-BLR-01",
+    "target_name": "Rajarajeshwari Nagar Kendra",
+    "quantity": 30,
+    "summary": "Transferred 30 strips of Pan-D from Kengeri Satellite Town Kendra \u2192 Rajarajeshwari Nagar Kendra",
+    "timestamp": "2026-12-05T17:20:25.264262+00:00"
+  },
+  {
+    "event_id": "TRF-9E5B80",
+    "type": "INTER_KENDRA_TRANSFER",
+    "drug_code": "PMBJP-0101",
+    "brand_name": "Telma 40",
+    "source_kendra_id": "KND-BLR-03",
+    "source_name": "Vijayanagar Kendra",
+    "target_kendra_id": "KND-BLR-01",
+    "target_name": "Rajarajeshwari Nagar Kendra",
+    "quantity": 30,
+    "summary": "Transferred 30 strips of Telma 40 from Vijayanagar Kendra \u2192 Rajarajeshwari Nagar Kendra",
+    "timestamp": "2026-12-05T17:20:23.707785+00:00"
+  }
+]
